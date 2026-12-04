@@ -25,20 +25,48 @@
         </main>
 
         <script>
-        /*const API_URL = "https://script.google.com/macros/s/XXXX/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbxDyVMqidFCTZV3jOZTZY1Xql-RYBWPmd6vPynAhUszLJ6AFzo0hunDLUUEqKyF2dKgzg/exec";
 
         fetch(API_URL)
-        .then(res => res.json())
-        .then(data => {
-            data.sort((a, b) => b.score - a.score);
-            const tbody = document.querySelector("#scores tbody");
-            data.forEach((row, i) => {
-            const tr = document.createElement("tr");
-            tr.className = "border-b border-gray-800";
-            tr.innerHTML = `<td class="p-2">${i + 1}</td><td class="p-2">${row.name}</td><td class="p-2">${row.game}</td><td class="p-2">${row.score}</td>`;
-            tbody.appendChild(tr);
+            .then(res => res.json())
+            .then(data => {
+                data.sort((a, b) => {
+                    const gameA = String(a.game ?? "");
+                    const gameB = String(b.game ?? "");
+                    if (gameA !== gameB) {
+                        return gameA.localeCompare(gameB);
+                    }
+                    return b.score - a.score;
+                });
+
+                const tbody = document.querySelector("#scores tbody");
+                data.forEach((row, i) => {
+                    const tr = document.createElement("tr");
+                    tr.className = "border-b border-gray-800";
+
+                    const tdRank = document.createElement("td");
+                    tdRank.className = "p-2";
+                    tdRank.textContent = String(i + 1);
+
+                    const tdName = document.createElement("td");
+                    tdName.className = "p-2";
+                    tdName.textContent = String(row.name ?? "");
+
+                    const tdGame = document.createElement("td");
+                    tdGame.className = "p-2";
+                    tdGame.textContent = String(row.game ?? "");
+
+                    const tdScore = document.createElement("td");
+                    tdScore.className = "p-2";
+                    tdScore.textContent = String(row.score ?? "");
+
+                    tr.append(tdRank, tdName, tdGame, tdScore);
+                    tbody.appendChild(tr);
+                });
+            })
+            .catch(err => {
+                console.error("Error while fetching scores:", err);
             });
-        });*/
         </script>
     </body>
 </html>
