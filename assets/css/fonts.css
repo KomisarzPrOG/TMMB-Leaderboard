@@ -1,0 +1,20 @@
+@font-face {
+    font-family: '8bitoperator Undertale Mono';
+    src: url(../fonts/8bitoperator-UTM.woff) format('woff');
+    font-display: swap;
+    font-style: normal;
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'JF Dot Shinonome 14 Regular';
+    src: url(../fonts/JF-Dot-Shinonome-14-Regular.woff) format('woff');
+    font-display: swap;
+    font-style: normal;
+    font-weight: normal;
+}
+
+.font-jfDotShinome {
+    font-family: 'JF Dot Shinonome 14 Regular', sans-serif;
+    font-size: 32px;
+}
