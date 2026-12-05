@@ -10,9 +10,10 @@
     </head>
     <body class="bg-black text-white font-jfDotShinome h-screen overflow-hidden">
         <main class="container max-w-[600px] py-8 px-4 mx-auto text-center h-full flex flex-col">
-            <img src="./public/images/Leaderboard.png" alt="Leaderboard" class="block mx-auto flex-shrink-0">
+            <img src="./public/images/Coming.png" alt="Coming soon" class="block mx-auto flex-shrink-0">
+            <img id="leaderboardImage" src="./public/images/Leaderboard.png" alt="Leaderboard" class="block mx-auto flex-shrink-0 hidden">
             <div class="overflow-y-auto flex-1 mt-4">
-                <table id="scores" class="w-full border-collapse">
+                <table id="scores" class="w-full border-collapse hidden">
                     <thead class="sticky top-0 bg-black">
                         <tr class="border-b border-gray-700">
                             <th class="p-2 text-left">#</th>
@@ -23,15 +24,28 @@
                     </thead>
                     <tbody></tbody>
                 </table>
+                
+                <img id="emptyImage" src="./public/images/Empty.png" alt="No scores yet" class="hidden mx-auto mt-8">
+                <img id="errorImage" src="./public/images/Error.png" alt="Error loading scores" class="hidden mx-auto mt-8">
             </div>
         </main>
 
         <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbxDyVMqidFCTZV3jOZTZY1Xql-RYBWPmd6vPynAhUszLJ6AFzo0hunDLUUEqKyF2dKgzg/exec";
 
+        const table = document.querySelector("#scores");
+        const leaderboardImage = document.querySelector("#leaderboardImage");
+        const emptyImage = document.querySelector("#emptyImage");
+        const errorImage = document.querySelector("#errorImage");
+
         fetch(API_URL)
             .then(res => res.json())
             .then(data => {
+                if(!data || data.length === 0) {
+                    // emptyImage.classList.remove("hidden");
+                    return;
+                }
+
                 data.sort((a, b) => {
                     const gameA = String(a.game ?? "");
                     const gameB = String(b.game ?? "");
@@ -74,9 +88,14 @@
                     tr.append(tdRank, tdName, tdGame, tdScore);
                     tbody.appendChild(tr);
                 });
+
+                emptyImage.classList.add("hidden");
+                table.classList.remove("hidden");
+                leaderboardImage.classList.remove("hidden");
             })
             .catch(err => {
                 console.error("Error while fetching scores:", err);
+                errorImage.classList.remove("hidden");
             });
         </script>
     </body>
