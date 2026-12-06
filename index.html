@@ -31,18 +31,18 @@
         </main>
 
         <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbxDyVMqidFCTZV3jOZTZY1Xql-RYBWPmd6vPynAhUszLJ6AFzo0hunDLUUEqKyF2dKgzg/exec";
+        const API_URL = "https://script.google.com/macros/s/[Don't get ahead of yourself, FOLKS!]/exec";
 
         const table = document.querySelector("#scores");
         const leaderboardImage = document.querySelector("#leaderboardImage");
         const emptyImage = document.querySelector("#emptyImage");
         const errorImage = document.querySelector("#errorImage");
 
-        fetch(API_URL)
+        /*fetch(API_URL)
             .then(res => res.json())
             .then(data => {
                 if(!data || data.length === 0) {
-                    // emptyImage.classList.remove("hidden");
+                    emptyImage.classList.remove("hidden");
                     return;
                 }
 
@@ -96,7 +96,7 @@
             .catch(err => {
                 console.error("Error while fetching scores:", err);
                 errorImage.classList.remove("hidden");
-            });
+            });*/
         </script>
     </body>
 </html>
